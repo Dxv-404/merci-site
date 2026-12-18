@@ -1,0 +1,1 @@
+import"./site-DCAtyv-p.js";var e=document.querySelector(`.nf-key`);e&&(e.href=location.pathname.startsWith(`/merci-site/`)?`/merci-site/`:`/`);
