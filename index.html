@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>merci · a little music video for every song</title>
+<meta name="claude:search" content="A scroll-driven landing page for merci, a free lyric-video add-on for the Spotify desktop app. It plays as a cheesy late-night 90s TV infomercial in stop-motion, with a low-poly game-style presenter, meme testimonials, voiceover and sound effects, then shows install steps.">
+<meta name="description" content="merci is a free add-on for the Spotify desktop app on Windows: an animated lyric video for whatever you're listening to.">
+<meta name="theme-color" content="#0b0a14">
+<link rel="canonical" href="https://dxv-404.github.io/merci-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="merci · a little music video for every song">
+<meta property="og:image" content="https://dxv-404.github.io/merci-site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&family=Barlow+Condensed:ital,wght@1,800;1,900&family=Caveat:wght@700&family=Titan+One&display=swap">
+  <script type="module" crossorigin src="./assets/index-BbTBbWmE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/site-DCAtyv-p.js">
+  <link rel="stylesheet" crossorigin href="./assets/site-qNuKoulo.css">
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gatetitle">
+  <div class="gate-tv"><span class="gate-led"></span><p class="gate-title" id="gatetitle">PLEASE STAND BY</p><p class="gate-sub">this website is a TV commercial. it needs sound.</p></div>
+  <button class="gate-on" id="gateon" type="button">🔊 TURN SOUND ON TO WATCH</button>
+  <button class="gate-mute" id="gatemute" type="button">watch muted (captions only)</button>
+</div>
+<div class="pause" id="pause" hidden role="dialog" aria-modal="true" aria-labelledby="pausecap">
+  <div class="pause-osd">❚❚ PAUSE</div>
+  <div class="pause-card">
+    <div class="pause-pic" id="pausepic" role="img" aria-label="the presenter"></div>
+    <p class="pause-cap" id="pausecap"></p>
+    <div class="pause-btns"><button class="pause-yes" id="pauseyes" type="button"></button><button class="pause-no" id="pauseno" type="button"></button></div>
+  </div>
+</div>
+<button class="sound" id="sound" type="button" aria-pressed="false">🔈 sound off</button>
+
+<!-- 1. floating cassettes (WebGL, dithered, 12 fps) -->
+<section class="intro" id="intro">
+  <div class="intro-pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <p class="hint" id="hint">scroll ↓</p>
+  </div>
+</section>
+
+<!-- 2. the dark room: the TV turns on, the commercial plays -->
+<section class="room" id="room">
+  <div class="room-pin">
+    <div class="burst" id="burst" aria-hidden="true"><svg viewBox="-100 -100 200 200"><polygon id="burstpoly"/></svg><b>BOOM</b></div>
+    <div class="set">
+      <div class="tv" id="tv">
+        <div class="tv-screen">
+          <div class="tv-pic" id="tvpic">
+            <div class="spr" id="spr" role="img" aria-label="a late-night TV ad"></div>
+            <div class="reveal" id="reveal" aria-hidden="true">
+              <svg class="heart" viewBox="0 0 100 90"><path d="M50 86 L8 44 A23 23 0 0 1 50 14 A23 23 0 0 1 92 44 Z"/></svg>
+              <span class="word">merci</span>
+            </div>
+            <div class="osd"><span>PLAY ▶</span><span id="clock">DEC 18 1998 · 2:14 AM</span></div>
+            <div class="badge" aria-hidden="true">AS<br>SEEN<br>ON TV</div>
+            <div class="lower" id="lower"><b id="lowername"></b><small id="lowerfine"></small></div>
+            <p class="cap" id="cap" aria-live="polite"></p>
+            <div class="plate" id="plate">TO INSTALL CALL: <b>merci-setup.exe</b></div>
+            <div class="flash" id="flash"></div>
+            <div class="vhs" aria-hidden="true"></div>
+          </div>
+          <div class="tv-off" id="tvoff"></div>
+        </div>
+        <div class="tv-base"><span class="led" id="led"></span><span class="tv-name">MERCIVISION</span></div>
+      </div>
+      <button class="next" id="next" type="button" aria-label="next">▼ scroll</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. the commercial (meme video slot) -->
+<section class="show" id="show">
+  <h2 class="ad">ACTUAL FOOTAGE. NOT A SIMULATION.</h2>
+  <div class="frame"><div class="frame-tv" id="showtv"></div><span class="frame-note">a real merci scene, running live on this page (the songs are made up)</span></div>
+</section>
+
+<!-- 4. the price gag -->
+<section class="price" id="price">
+  <p class="ad small">THIS AMAZING APP IS AVAILABLE FOR</p>
+  <p class="money"><span class="was" id="was">$100,000,000</span><span class="free" id="free">FREEEEEEEEE</span></p>
+  <p class="ad small">download now using the steps below</p>
+</section>
+
+<!-- 5. install + jokes -->
+<section class="install" id="install">
+  <ol class="steps">
+    <li><b>1</b><span>Download <a id="dl" href="#">merci-setup.exe</a></span><small>Windows 10/11 · Spotify desktop app</small></li>
+    <li><b>2</b><span>Windows says "protected your PC" → <b class="hl">More info → Run anyway</b></span><small>it's not signed. signing costs money. merci is free. you see the problem.</small></li>
+    <li><b>3</b><span>Press ▶ on the boombox. Spotify reopens with merci inside.</span><small>that's it. go play a song.</small></li>
+  </ol>
+  <ul class="fine-jokes">
+    <li>* couldn't make an exe for Mac cause I don't like Apple</li>
+    <li>* side effects may include crying at lyrics you've heard 400 times</li>
+    <li>* not affiliated with Spotify. Spotify does not know about this.</li>
+    <li>* no songs were harmed. some were labelled very aggressively.</li>
+  </ul>
+  <p class="release" id="release"></p>
+</section>
+
+<footer class="credits">
+  <p>PAID FOR BY DXV-404, INC. · a mix by Dxv-404 · made with love and Red Bull</p>
+  <p class="tiny">merci adds itself to Spotify using the open-source <a href="https://spicetify.app">Spicetify</a>. Presenter image generated. Demo songs on this page are made up.</p>
+</footer>
+</body>
+</html>
